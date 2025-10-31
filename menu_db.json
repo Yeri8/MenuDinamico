@@ -1,0 +1,39 @@
+{
+  "menu": [
+    {
+      "id": "inicio",
+      "name": "Inicio",
+      "link": "#inicio",
+      "parent": null,
+      "order": 1
+    },
+    {
+      "id": "servicios",
+      "name": "Servicios",
+      "link": "#servicios",
+      "parent": null,
+      "order": 2
+    },
+    {
+      "id": "barberia",
+      "name": "Barbería",
+      "link": "#barberia",
+      "parent": "servicios",
+      "order": 1
+    },
+    {
+      "id": "cortes",
+      "name": "Cortes y Estilos",
+      "link": "#cortes",
+      "parent": "barberia",
+      "order": 1
+    },
+    {
+      "id": "contacto",
+      "name": "Contacto",
+      "link": "#contacto",
+      "parent": null,
+      "order": 3
+    }
+  ]
+}

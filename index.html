@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menú Dinámico · AC-SJM (Entrega)</title>
+  <meta name="description" content="Menú dinámico multinivel a partir de JSON. Incluye opción de persistencia (Express) para demostrar uso de framework y base de datos simulada." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#menuView">Saltar al contenido</a>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <div class="brand" id="brand">
+        <div class="logo" aria-hidden="true">MD</div>
+        <div class="brand-text">
+          <h1 class="site-title">Menú Dinámico · AC-SJM</h1>
+          <p class="site-sub">Multinivel · JSON · Express</p>
+        </div>
+      </div>
+
+      <!-- Botón toggle para móvil -->
+      <button id="navToggle" class="btn white nav-toggle" aria-expanded="false" aria-controls="topNavList" aria-label="Mostrar menú">
+        ☰
+      </button>
+
+      <nav class="main-nav" role="navigation" aria-label="Menú principal">
+        <ul id="topNavList" class="nav-list" role="menubar"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap main-grid" role="main">
+    <section class="panel panel-left" aria-labelledby="menu-title">
+      <h2 id="menu-title">Vista del Menú</h2>
+      <p class="muted">Generado desde <code>menu.json</code>. Usa el panel derecho para editar sin tocar código.</p>
+      <div id="menuView" class="menu-view" role="region" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel panel-right" aria-labelledby="admin-title">
+      <h2 id="admin-title">Administrar Menú</h2>
+      <form id="menuForm" autocomplete="off" novalidate>
+        <label>ID (único)
+          <input id="fldId" name="id" pattern="[A-Za-z0-9-_]+" required placeholder="ej: servicios-barberia">
+        </label>
+        <label>Nombre
+          <input id="fldName" name="name" required placeholder="Texto visible">
+        </label>
+        <label>Enlace (hash o externa)
+          <input id="fldLink" name="link" placeholder="#ruta o https://...">
+        </label>
+        <label>Padre (opcional)
+          <select id="fldParent"><option value="">-- raíz (nivel 1) --</option></select>
+        </label>
+        <label>Orden
+          <input id="fldOrder" type="number" value="1" min="0">
+        </label>
+        <div class="buttons">
+          <button id="btnAdd" type="button" class="btn white">Agregar</button>
+          <button id="btnUpdate" type="button" class="btn white">Actualizar</button>
+          <button id="btnDelete" type="button" class="btn white danger">Eliminar</button>
+          <button id="btnClear" type="button" class="btn white">Limpiar</button>
+        </div>
+      </form>
+
+      <hr>
+
+      <div class="actions">
+        <button id="btnExport" class="btn white">Exportar JSON</button>
+        <button id="btnImport" class="btn white">Importar JSON</button>
+        <button id="btnReset" class="btn white">Restablecer</button>
+        <input id="fileImport" type="file" accept=".json" style="display:none">
+      </div>
+
+      <hr>
+
+      <div class="server-actions">
+        <p class="muted">Persistencia (opcional):</p>
+        <button id="btnLoadServer" class="btn white">Cargar desde servidor (DB)</button>
+        <button id="btnSaveServer" class="btn white">Guardar en servidor (DB)</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap"><p>&copy; 2025 Menú Dinámico · AC-SJM — Entrega</p></div>
+  </footer>
+
+  <script src="script_server.js"></script>
+</body>
+</html>
